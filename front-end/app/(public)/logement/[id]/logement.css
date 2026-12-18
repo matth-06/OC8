@@ -1,0 +1,363 @@
+/* ===== PAGE DÉTAIL D'UN LOGEMENT ===== */
+.logement {
+  --logement-button-bg: #9c321a;
+  --logement-tag-bg: #f2f2f2;
+  --logement-border: #f0ebe8;
+
+  width: 100%;
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 2rem 1rem 0;
+}
+
+/* ===== RETOUR ===== */
+.logement-top {
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--logement-border);
+}
+
+.logement-back {
+  display: inline-block;
+  padding: 0.5rem 0.875rem;
+  font-size: 0.875rem;
+  color: #333;
+  text-decoration: none;
+  background: #f4f1ef;
+  border-radius: 0.5rem;
+  transition: background 0.2s;
+}
+
+.logement-back:hover {
+  background: #ebe6e3;
+}
+
+/* ===== MISE EN PAGE ===== */
+.logement-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "gallery"
+    "host"
+    "info";
+  gap: 1rem;
+}
+
+.logement-gallery { grid-area: gallery; }
+.logement-host    { grid-area: host; }
+.logement-info    { grid-area: info; }
+
+/* ===== GALERIE ===== */
+.logement-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.logement-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: #eee;
+  border-radius: 0.625rem;
+}
+
+/* Photo principale du carrousel */
+.logement-main {
+  position: relative;
+  grid-column: 1 / -1;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 0.625rem;
+  outline: none;
+}
+
+.logement-main:focus-visible {
+  box-shadow: 0 0 0 3px var(--primary);
+}
+
+.logement-main-photo {
+  aspect-ratio: auto;
+  border-radius: 0;
+  animation: logement-fade 0.35s ease;
+}
+
+@keyframes logement-fade {
+  from { opacity: 0.4; }
+  to   { opacity: 1; }
+}
+
+/* Vignettes cliquables */
+.logement-thumb {
+  display: block;
+  padding: 0;
+  overflow: hidden;
+  border: none;
+  border-radius: 0.625rem;
+  background: none;
+  cursor: pointer;
+}
+
+.logement-thumb .logement-photo {
+  border-radius: 0;
+  transition: transform 0.3s, opacity 0.2s;
+}
+
+.logement-thumb:hover .logement-photo {
+  transform: scale(1.04);
+  opacity: 0.9;
+}
+
+/* Flèches */
+.logement-arrow {
+  position: absolute;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 3rem;
+  border: none;
+  border-radius: 0.375rem;
+  color: var(--white);
+  background: rgba(60, 60, 60, 0.55);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: background 0.2s;
+}
+
+.logement-arrow:hover {
+  background: rgba(40, 40, 40, 0.8);
+}
+
+.logement-arrow.is-prev { left: 0.5rem; }
+.logement-arrow.is-next { right: 0.5rem; }
+
+/* Compteur « 1 / 5 » */
+.logement-counter {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 50%;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--white);
+  background: rgba(60, 60, 60, 0.6);
+  border-radius: 0.375rem;
+  transform: translateX(-50%);
+}
+
+/* Favori */
+.logement-fav {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border: none;
+  border-radius: 0.375rem;
+  color: #444;
+  background: var(--white);
+  cursor: pointer;
+  transition: color 0.2s, transform 0.2s;
+}
+
+.logement-fav:hover {
+  transform: scale(1.08);
+}
+
+.logement-fav.is-active {
+  color: var(--primary);
+}
+
+/* ===== CARTES (hôte + infos) ===== */
+.logement-host,
+.logement-info {
+  padding: 1.25rem;
+  background: var(--white);
+  border: 1px solid var(--logement-border);
+  border-radius: 0.625rem;
+}
+
+/* ===== HÔTE ===== */
+.logement-host {
+  align-self: start;
+}
+
+.logement-host-title {
+  margin-bottom: 1.25rem;
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.logement-host-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.logement-host-picture {
+  flex-shrink: 0;
+  width: 3.5rem;
+  height: 3.5rem;
+  object-fit: cover;
+  border-radius: 0.5rem;
+}
+
+.logement-host-initial {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--white);
+  background: var(--primary);
+}
+
+.logement-host-name {
+  font-size: 1rem;
+}
+
+.logement-rating {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-left: auto;
+  padding: 0.375rem 0.625rem;
+  font-size: 1rem;
+  background: #f7f4f2;
+  border-radius: 0.5rem;
+}
+
+.logement-rating svg {
+  color: var(--logement-button-bg);
+}
+
+.logement-host-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.logement-button {
+  display: block;
+  padding: 0.625rem 1rem;
+  font-size: 0.9375rem;
+  text-align: center;
+  color: var(--white);
+  text-decoration: none;
+  background: var(--logement-button-bg);
+  border-radius: 0.5rem;
+  transition: opacity 0.2s;
+}
+
+.logement-button:hover {
+  opacity: 0.9;
+}
+
+/* ===== INFOS ===== */
+.logement-title {
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.logement-location {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  font-size: 0.9375rem;
+  color: #555;
+}
+
+.logement-description {
+  margin-top: 1.75rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.logement-block {
+  margin-top: 2rem;
+}
+
+.logement-subtitle {
+  margin-bottom: 1rem;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.logement-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.logement-tag {
+  min-width: 4.5rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.8125rem;
+  text-align: center;
+  color: #555;
+  background: var(--logement-tag-bg);
+  border-radius: 0.375rem;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (min-width: 640px) {
+  .logement-host,
+  .logement-info {
+    padding: 1.5rem 1.75rem;
+  }
+
+  .logement-title {
+    font-size: 1.875rem;
+  }
+
+  .logement-tag {
+    min-width: 8.75rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .logement {
+    padding-top: 4rem;
+  }
+
+  .logement-grid {
+    grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+    grid-template-areas:
+      "gallery host"
+      "info    .";
+  }
+
+  /* Grande photo à gauche + 4 vignettes en 2×2 */
+  .logement-gallery {
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    height: 31rem;
+  }
+
+  .logement-photo {
+    aspect-ratio: auto;
+  }
+
+  .logement-main {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    aspect-ratio: auto;
+  }
+
+  .logement-gallery.is-single {
+    grid-template-columns: 1fr;
+  }
+}
