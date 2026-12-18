@@ -31,7 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 <Link href="/" className="header-link">Accueil</Link>
               </li>
               <li>
-                <Link href="/a-propos" className="header-link">À propos</Link>
+                <Link href="/about" className="header-link">À propos</Link>
               </li>
             </ul>
 

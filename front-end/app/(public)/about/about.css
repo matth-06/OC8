@@ -1,0 +1,105 @@
+/* ===== PAGE À PROPOS ===== */
+.about {
+  width: 100%;
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 2rem 1rem 0;
+}
+
+.about-intro {
+  max-width: 48rem;
+  margin: 0 auto 2rem;
+  text-align: center;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.about-intro p + p {
+  margin-top: 1rem;
+}
+
+.about-title {
+  margin-bottom: 1rem;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+}
+
+.about-banner {
+  display: block;
+  width: 100%;
+  height: 16rem;
+  object-fit: cover;
+  border-radius: 1rem;
+}
+
+.about-mission {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.about-mission-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.25rem;
+}
+
+.about-mission-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+}
+
+.about-mission-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-left: 1.25rem;
+  list-style: decimal;
+  font-size: 0.875rem;
+}
+
+.about-mission-highlight {
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: var(--primary-dark);
+}
+
+.about-mission-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 1rem;
+}
+
+/* ===== RESPONSIVE (à partir de 900px) ===== */
+@media (min-width: 900px) {
+  .about {
+    padding-top: 3rem;
+  }
+
+  .about-banner {
+    height: 32rem;
+  }
+
+  .about-mission {
+    flex-direction: row;
+    align-items: center;
+    gap: 3rem;
+    margin-top: 3rem;
+  }
+
+  .about-mission-text,
+  .about-mission-image {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .about-mission-highlight {
+    font-size: 1.25rem;
+  }
+}
