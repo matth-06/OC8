@@ -50,7 +50,7 @@ export default async function Home() {
       />
 
       {/* ===== LOGEMENTS ===== */}
-      <section className="home-properties" aria-label="Nos logements">
+      <section id="logements" className="home-properties" aria-label="Nos logements">
         {error ? (
           <p className="home-message">
             Impossible de charger les logements pour le moment. Réessayez plus tard.

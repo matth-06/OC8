@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const property = await getProperty(id);
     return { title: `${property.title} | Kasa`, description: property.description ?? undefined };
   } catch {
-    return { title: "Logement | Kasa" };
+    return { title: "Page introuvable | Kasa" };
   }
 }
 
