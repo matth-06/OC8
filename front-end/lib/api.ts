@@ -3,7 +3,14 @@
 // Basé sur openapi.json du backend
 // =====================================================
 
-export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3000";
+/**
+ * Adresse de l'API :
+ * - côté serveur (pages rendues par Next.js) : on appelle l'API directement ;
+ * - côté navigateur : on passe par Next.js (voir "rewrites" dans next.config.ts),
+ *   donc chemin relatif "" → pas de problème de CORS.
+ */
+const SERVER_API_URL = process.env.API_URL ?? process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3000";
+export const API_URL = typeof window === "undefined" ? SERVER_API_URL : "";
 
 // ===== TYPES =====
 
@@ -122,10 +129,10 @@ async function request<T>(path: string, { token, headers, ...options }: RequestO
 
 // ===== IMAGES =====
 
-/** Transforme une URL relative (/uploads/...) en URL complète vers l'API */
+/** Les images de l'API (/uploads/...) passent aussi par Next.js : on garde le chemin tel quel */
 export function imageUrl(url: string | null | undefined): string | null {
   if (!url) return null;
-  return url.startsWith("http") ? url : `${API_URL}${url}`;
+  return url;
 }
 
 // ===== AUTH =====

@@ -3,23 +3,31 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { addFavorite, ApiError, getFavorites, removeFavorite, type Property } from "@/lib/api";
-import { clearSession, getSession } from "@/lib/auth";
+import { clearSession, getSession, loginUrl, onSessionChange } from "@/lib/auth";
 import PropertyCard from "./PropertyCard";
 
 export default function PropertyGrid({ properties }: { properties: Property[] }) {
   const router = useRouter();
   const [favorites, setFavorites] = useState<Set<string>>(new Set());
 
-  // Au chargement : si l'utilisateur est connecté, on récupère ses favoris
+  // Charge les favoris de l'utilisateur connecté,
+  // et recommence à chaque connexion / déconnexion
   useEffect(() => {
-    const session = getSession();
-    if (!session) return;
+    function loadFavorites() {
+      const session = getSession();
+      if (!session) {
+        setFavorites(new Set()); // déconnecté → plus aucun cœur rouge
+        return;
+      }
+      getFavorites(session.user.id, session.token)
+        .then((list) => setFavorites(new Set(list.map((p) => p.id))))
+        .catch((err) => {
+          if (err instanceof ApiError && err.status === 401) clearSession(); // token expiré
+        });
+    }
 
-    getFavorites(session.user.id, session.token)
-      .then((list) => setFavorites(new Set(list.map((p) => p.id))))
-      .catch((err) => {
-        if (err instanceof ApiError && err.status === 401) clearSession(); // token expiré
-      });
+    loadFavorites();
+    return onSessionChange(loadFavorites);
   }, []);
 
   async function toggleFavorite(id: string) {
@@ -27,7 +35,7 @@ export default function PropertyGrid({ properties }: { properties: Property[] })
 
     // Non connecté → page de connexion
     if (!session) {
-      router.push("/connexion");
+      router.push(loginUrl());
       return;
     }
 
@@ -55,7 +63,7 @@ export default function PropertyGrid({ properties }: { properties: Property[] })
 
       if (err instanceof ApiError && err.status === 401) {
         clearSession();
-        router.push("/connexion");
+        router.push(loginUrl());
       }
     }
   }

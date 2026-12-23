@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
+import AuthButton from "./components/AuthButton";
 import "./globals.css";
 
 const inter = Inter({
@@ -32,7 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </ul>
 
             <Link href="/" className="header-logo" aria-label="Kasa – Accueil">
-              <Image src="image/logo.svg" alt="Kasa" width={114} height={41} priority />
+              <Image src="/image/logo.svg" alt="Kasa" width={114} height={41} priority />
             </Link>
 
             <div className="header-actions">
@@ -55,6 +56,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                   </svg>
                 </Link>
               </div>
+
+              {/* Connexion / Déconnexion */}
+              <AuthButton />
             </div>
           </nav>
         </header>
@@ -66,7 +70,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <footer className="footer">
           <div className="footer-inner">
             <Link href="/" className="footer-logo" aria-label="Kasa – Accueil">
-              <Image src="image/homeLogo.svg" alt="Kasa" width={47} height={54} />
+              <Image src="/image/homeLogo.svg" alt="Kasa" width={47} height={54} />
             </Link>
             <p className="footer-copyright">© 2025 Kasa. All rights reserved</p>
           </div>
