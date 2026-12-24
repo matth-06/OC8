@@ -62,6 +62,7 @@ export type PropertyCreate = {
   location?: string;
   price_per_night?: number;
   host_id?: number;
+  host?: { name: string; picture?: string }; // hôte décrit directement (au lieu de host_id)
   pictures?: string[];
   equipments?: string[];
   tags?: string[];
@@ -147,6 +148,20 @@ export const register = (data: { name: string; email: string; password: string; 
   request<AuthResponse>("/auth/register", {
     method: "POST",
     body: JSON.stringify(data),
+  });
+
+// ===== UTILISATEURS =====
+
+/** Modifie son propre profil (ou n'importe lequel si admin). Seul un admin peut donner le rôle admin. */
+export const updateUser = (
+  id: number,
+  data: { name?: string; picture?: string | null; role?: Role },
+  token: string,
+) =>
+  request<User>(`/api/users/${id}`, {
+    method: "PATCH",
+    body: JSON.stringify(data),
+    token,
   });
 
 // ===== LOGEMENTS =====

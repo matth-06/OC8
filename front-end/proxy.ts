@@ -7,7 +7,7 @@ import { safeRedirect } from "@/lib/auth";
 import { isTokenExpired, TOKEN_COOKIE } from "@/lib/token";
 
 /** Pages réservées aux utilisateurs connectés (et toutes leurs sous-pages) */
-const PRIVATE_ROUTES = ["/favoris", "/messages", "/ajouter-un-logement"];
+const PRIVATE_ROUTES = ["/favoris", "/messages", "/add-property"];
 
 /** Pages inutiles quand on est déjà connecté */
 const AUTH_ROUTES = ["/login", "/signup"];

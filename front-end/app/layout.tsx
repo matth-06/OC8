@@ -37,7 +37,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </Link>
 
             <div className="header-actions">
-              <Link href="/ajouter-un-logement" className="header-add">
+              <Link href="/add-property" className="header-add">
                 +Ajouter un logement
               </Link>
 
