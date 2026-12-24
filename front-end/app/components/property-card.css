@@ -95,8 +95,10 @@
   transform: scale(1.1);
 }
 
+/* Logement en favori : cœur blanc sur fond rouge foncé */
 .card-fav.is-active {
-  color: var(--primary);
+  color: var(--white);
+  background: #9c321a;
 }
 
 /* ===== RESPONSIVE ===== */

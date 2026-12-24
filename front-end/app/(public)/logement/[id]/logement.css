@@ -172,7 +172,8 @@
 }
 
 .logement-fav.is-active {
-  color: var(--primary);
+  color: var(--white);
+  background: var(--logement-button-bg);
 }
 
 /* ===== CARTES (hôte + infos) ===== */

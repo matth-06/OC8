@@ -1,0 +1,79 @@
+/* ===== PAGE FAVORIS ===== */
+.favoris {
+  width: 100%;
+  max-width: 78rem;
+  margin: 0 auto;
+  padding: 2rem 1rem 0;
+}
+
+.favoris-intro {
+  margin-bottom: 2rem;
+  text-align: center;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.favoris-title {
+  margin-bottom: 1rem;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+}
+
+/* Messages : chargement, erreur, non connecté, aucun favori */
+.favoris-message,
+.favoris-empty {
+  padding: 3rem 1rem;
+  text-align: center;
+  color: #555;
+}
+
+.favoris-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  max-width: 28rem;
+  margin: 0 auto;
+  line-height: 1.5;
+}
+
+.favoris-button {
+  padding: 0.65rem 1.5rem;
+  font-weight: 500;
+  color: var(--white);
+  text-decoration: none;
+  background: #9c321a;
+  border-radius: 0.5rem;
+  transition: opacity 0.2s;
+}
+
+.favoris-button:hover {
+  opacity: 0.9;
+}
+
+/* Cartes un peu plus grandes que sur l'accueil, comme sur la maquette */
+.favoris .property-grid {
+  gap: 1.25rem;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (min-width: 640px) {
+  .favoris-title {
+    font-size: 2rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .favoris {
+    padding-top: 4rem;
+  }
+
+  .favoris-intro {
+    margin-bottom: 3.5rem;
+  }
+
+  .favoris .property-grid {
+    gap: 1.5rem;
+  }
+}
